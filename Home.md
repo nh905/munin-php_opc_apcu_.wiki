@@ -5,8 +5,10 @@ The new php_opc_apcu_ code carried over the warning limits of 50% for misses.  O
 
 # 2021/05/19 Unexplained Monitoring Gaps 
 I received an alert that my shared server was down on the 18th between 22:32 and 23:14 which obviously impacted munin.  However, I also saw gaps in most (but not all) of the munin graphs for my AWS servers.  The munin-update log showed the following error, repeated at 22:58:02, 23:03:01, and 23:08:02
+
 `2021/05/18 22:38:02 [ERROR] Error in node communication with localhost/127.0.0.1:4949: alarm`
 `2021/05/1`8 22:38:02 [ERROR] Munin::Master::UpdateWorker<localhost;localhost> failed to connect to node
+
 Internet searches tended to point to plugins timing out.  My suspicion is that munin got hung trying to contact my shared server, causing most of the other plugins to timeout.  I have not changed the default "global_timeout 900" and individual plugin "timeout 60" values.
 
 # 2021/05/12 Overriding Limits
